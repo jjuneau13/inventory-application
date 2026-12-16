@@ -6,7 +6,8 @@ const validator = [body("title").trim().isLength({ min: 1, max: 30 })];
 async function allItemsGet(req, res) {
   const { brand } = req.params;
   const items = await db.getItems(brand);
-  const brands = [...new Set(items.map((item) => item.brand))];
+  const allBrands = await db.getBrands();
+  const brands = [...new Set(allBrands.map((i) => i.brand))];
   res.render("items", { items, brands });
 }
 
