@@ -1,0 +1,26 @@
+<html>
+  <head>
+    <title>Items</title>
+  </head>
+  <body>
+    <h1>Bowling Balls</h1>
+    <span
+      ><a href="/new">Add New Ball</a>
+      <select name="brand" id="brand">
+        <option value="null">Sort By Brand</option>
+        <% brands.map((brand)=>  {%>
+        <option value="<%=brand%>"><%=brand%></option>
+        <% }) %>
+      </select>
+      <script>
+        const select = document.getElementById("brand");
+        select.addEventListener("change", () => {
+          document.location.pathname = `${select.value}`;
+        });
+      </script>
+    </span>
+    <%items.map((item) => { %>
+    <%-include('listing', {title: item.title, description: item.description, price: item.price, quantity: item.quantity, brand: item.brand}) %>
+    <%})%>
+  </body>
+</html>

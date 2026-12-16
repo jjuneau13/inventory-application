@@ -1,0 +1,54 @@
+<html>
+  <head>
+    <title>Add bowling ball</title>
+  </head>
+  <body>
+    <h1>Add Bowling Ball to Inventory</h1>
+    <form action="/new" method="POST">
+      <label for="name">Name: </label>
+      <input type="text" id="name" name="name" />
+      <label for="description">Description: </label>
+      <input type="text" id="description" name="description" />
+      <label for="price">Price: $</label>
+      <input
+        type="number"
+        id="price"
+        name="price"
+        min="0"
+        max="10000"
+        step=".01"
+      />
+      <label for="quantity">Quantity: </label>
+      <input type="number" id="quantity" name="quantity" min="0" />
+      <label for="brand">Brand: </label>
+      <select name="brand" id="brand" required>
+        <option value="" disabled selected>Select a Brand</option>
+        <% brands.map((brand) => {%>
+        <option value="<%=brand.brand%>"><%=brand.brand%></option>
+        <%})%>
+        <option value="other">Add Brand</option>
+      </select>
+      <input
+        type="text"
+        id="other"
+        name="newBrand"
+        placeholder="Brand Name"
+        disabled
+      />
+      <script>
+        const select = document.getElementById("brand");
+        const input = document.getElementById("other");
+
+        select.addEventListener("change", () => {
+          if (select.value == "other") {
+            input.disabled = false;
+          } else {
+            input.disabled = true;
+          }
+        });
+      </script>
+      <button type="submit">Add</button>
+    </form>
+    <a href="/">Back to Home</a>
+  </body>
+</html>
