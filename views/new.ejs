@@ -4,7 +4,7 @@
   </head>
   <body>
     <h1>Add Bowling Ball to Inventory</h1>
-    <form action="/new" method="POST">
+    <form action="/<%edit?`edit/:${item.id}`: 'new'%>" method="POST">
       <label for="name">Name: </label>
       <input type="text" id="name" name="name" />
       <label for="description">Description: </label>

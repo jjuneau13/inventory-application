@@ -8,16 +8,20 @@ async function allItemsGet(req, res) {
   const items = await db.getItems([brand]);
   const allBrands = await db.getBrands();
   const brands = [...new Set(allBrands.map((i) => i.brand))];
+  console.log(brand, items);
   res.render("items", { items, brands });
 }
 
 async function newItemGet(req, res) {
   const brands = await db.getBrands();
-  res.render("new", { brands });
+  res.render("new", { edit: false, brands });
 }
 
 async function editItemGet(req, res) {
-  const { id } = req.param;
+  const { id } = req.params;
+  const item = await db.getEditItem(id);
+  const brands = await db.getBrands();
+  res.render("new", { edit: true, item, brands });
 }
 
 async function newItemPost(req, res) {

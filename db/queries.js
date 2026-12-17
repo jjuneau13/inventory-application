@@ -17,15 +17,24 @@ async function getBrands() {
 }
 
 async function getItems(brand = null) {
-  const items = brand
-    ? await pool.query(
-        "SELECT items.id, title, description, price, quantity, brand FROM items LEFT JOIN brand ON (items.brandid = brand.id) WHERE brand = ANY($1)",
-        [brand],
-      )
-    : await pool.query(
-        "SELECT items.id, title, description, price, quantity, brand FROM items LEFT JOIN brand ON (items.brandid = brand.id)",
-      );
+  const items =
+    brand[0] != undefined
+      ? await pool.query(
+          "SELECT items.id, title, description, price, quantity, brand FROM items LEFT JOIN brand ON (items.brandid = brand.id) WHERE brand = ANY($1)",
+          [brand],
+        )
+      : await pool.query(
+          "SELECT items.id, title, description, price, quantity, brand FROM items LEFT JOIN brand ON (items.brandid = brand.id)",
+        );
   return items.rows;
 }
 
-module.exports = { addItem, getItems, getBrands };
+async function getEditItem(id) {
+  const item = await pool.query(
+    "SELECT items.id, title, description, price, quantity, brand FROM items LEFT JOIN brand ON (items.brandid = brand.id) WHERE items.id = $1",
+    [id],
+  );
+  return item.rows;
+}
+
+module.exports = { addItem, getItems, getBrands, getEditItem };
