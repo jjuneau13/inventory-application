@@ -19,11 +19,11 @@ async function getBrands() {
 async function getItems(brand = null) {
   const items = brand
     ? await pool.query(
-        "SELECT title, description, price, quantity, brand FROM items LEFT JOIN brand ON (items.brandid = brand.id) WHERE brand = $1",
+        "SELECT items.id, title, description, price, quantity, brand FROM items LEFT JOIN brand ON (items.brandid = brand.id) WHERE brand = ANY($1)",
         [brand],
       )
     : await pool.query(
-        "SELECT title, description, price, quantity, brand FROM items LEFT JOIN brand ON (items.brandid = brand.id)",
+        "SELECT items.id, title, description, price, quantity, brand FROM items LEFT JOIN brand ON (items.brandid = brand.id)",
       );
   return items.rows;
 }

@@ -4,8 +4,8 @@ const { body, matchedData, validationResult } = require("express-validator");
 const validator = [body("title").trim().isLength({ min: 1, max: 30 })];
 
 async function allItemsGet(req, res) {
-  const { brand } = req.params;
-  const items = await db.getItems(brand);
+  const { brand } = req.query;
+  const items = await db.getItems([brand]);
   const allBrands = await db.getBrands();
   const brands = [...new Set(allBrands.map((i) => i.brand))];
   res.render("items", { items, brands });
@@ -16,10 +16,14 @@ async function newItemGet(req, res) {
   res.render("new", { brands });
 }
 
+async function editItemGet(req, res) {
+  const { id } = req.param;
+}
+
 async function newItemPost(req, res) {
   const item = req.body;
   await db.addItem(item);
   res.redirect("/");
 }
 
-module.exports = { allItemsGet, newItemGet, newItemPost };
+module.exports = { allItemsGet, newItemGet, newItemPost, editItemGet };

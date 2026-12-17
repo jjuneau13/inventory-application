@@ -3,7 +3,8 @@ const itemController = require("../controllers/itemController");
 const itemRouter = Router();
 
 itemRouter.get("/new", itemController.newItemGet);
-itemRouter.get("/{:brand}", itemController.allItemsGet);
+itemRouter.get("/", itemController.allItemsGet);
+itemRouter.get("/edit/:id", itemController.editItemGet);
 itemRouter.post("/new", itemController.newItemPost);
 
 module.exports = itemRouter;
