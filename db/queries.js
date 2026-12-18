@@ -1,16 +1,7 @@
 const pool = require("./pool");
 
 async function addItem(item) {
-  const current = await pool.query(
-    "SELECT LOWER(brand) FROM brand WHERE (brand.brand = $1)",
-    [item.brand.toLowerCase()],
-  );
-  if (!current) {
-    await pool.query(
-      "INSERT INTO brand (brand) VALUES ($1) ON CONFLICT (brand) DO NOTHING",
-      [item.brand],
-    );
-  }
+  await addBrand(item.brand);
   await pool.query(
     "INSERT INTO items(title, description, price, quantity, brandid) VALUES($1, $2, $3, $4, (SELECT id FROM brand WHERE LOWER(brand) = $5))",
     [
@@ -23,8 +14,21 @@ async function addItem(item) {
   );
 }
 
+async function addBrand(brand) {
+  const current = await pool.query(
+    "SELECT LOWER(brand) FROM brand WHERE (brand.brand = $1)",
+    [item.brand.toLowerCase()],
+  );
+  if (!current) {
+    await pool.query(
+      "INSERT INTO brand (brand) VALUES ($1) ON CONFLICT (brand) DO NOTHING",
+      [item.brand],
+    );
+  }
+}
+
 async function getBrands() {
-  const brands = await pool.query("SELECT brand FROM brand");
+  const brands = await pool.query("SELECT brand, id FROM brand");
   return brands.rows;
 }
 
@@ -60,6 +64,10 @@ async function postDeleteItem(id) {
   await pool.query("DELETE FROM items WHERE id = $1", [id]);
 }
 
+async function editBrand(id, name) {
+  await pool.query("UPDATE brand SET brand = $1 WHERE id = $2", [name, id]);
+}
+
 module.exports = {
   addItem,
   getItems,
@@ -67,4 +75,6 @@ module.exports = {
   getEditItem,
   postEditItem,
   postDeleteItem,
+  addBrand,
+  editBrand,
 };

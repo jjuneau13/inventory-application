@@ -7,8 +7,7 @@ async function allItemsGet(req, res) {
   const { brand } = req.query;
   const items = await db.getItems([brand]);
   const allBrands = await db.getBrands();
-  const brands = [...new Set(allBrands.map((i) => i.brand))];
-  res.render("items", { items, brands });
+  res.render("items", { items, allBrands });
 }
 
 async function newItemGet(req, res) {
@@ -45,7 +44,14 @@ async function deleteItem(req, res) {
   res.redirect("/");
 }
 
-async function editBrandsPost(req, res) {}
+async function editBrandsPost(req, res) {
+  const { id } = req.params;
+  const { name } = req.body;
+  await db.editBrand(id, name);
+  res.redirect("/");
+}
+
+async function deleteBrandPost(req, res) {}
 
 module.exports = {
   allItemsGet,
@@ -55,4 +61,5 @@ module.exports = {
   editItemPost,
   deleteItem,
   editBrandsPost,
+  deleteBrandPost,
 };

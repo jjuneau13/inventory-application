@@ -9,15 +9,29 @@
       <form action="/" method="get">
         <label for="brand">Sort By: </label
         ><select name="brand" id="brand" multiple size="1">
-          <% brands.map((brand)=>  {%>
-          <option value="<%=brand%>">
-            <%=brand%>
+          <% allBrands.map((brand)=>  {%>
+          <option value="<%=brand.brand%>">
+            <%=brand.brand%>
           </option>
           <% }) %>
         </select>
         <button type="submit">Sort</button>
       </form>
-      <form action="/edit-brands" method="post"></form>
+      <div class="editBrands">
+        <%allBrands.map((brand) => { %>
+        <form action="/edit-brand/<%=brand.id%>" method="post">
+          <input type="text" name="name" value="<%=brand.brand%>" />
+          <button type="submit">Change Name</button>
+          <button
+            type="submit"
+            formaction="/delete-brand/<%=brand.id%>"
+            formmethod="post"
+          >
+            Delete
+          </button>
+        </form>
+        <%})%>
+      </div>
     </span>
     <%items.map((item) => { %>
     <%-include('listing', {id: item.id,title: item.title, description: item.description, price: item.price, quantity: item.quantity, brand: item.brand}) %>

@@ -67,6 +67,9 @@
             input.disabled = true;
           }
         });
+        if (select.value == "other") {
+          input.disabled = false;
+        }
       </script>
       <button type="submit"><%=edit? 'Edit': 'Add'%></button>
     </form>
