@@ -17,6 +17,7 @@
         </select>
         <button type="submit">Sort</button>
       </form>
+      <form action="/edit-brands" method="post"></form>
     </span>
     <%items.map((item) => { %>
     <%-include('listing', {id: item.id,title: item.title, description: item.description, price: item.price, quantity: item.quantity, brand: item.brand}) %>

@@ -1,13 +1,25 @@
 const pool = require("./pool");
 
 async function addItem(item) {
-  await pool.query(
-    "INSERT INTO brand (brand) VALUES ($1) ON CONFLICT (brand) DO NOTHING",
-    [item.brand],
+  const current = await pool.query(
+    "SELECT LOWER(brand) FROM brand WHERE (brand.brand = $1)",
+    [item.brand.toLowerCase()],
   );
+  if (!current) {
+    await pool.query(
+      "INSERT INTO brand (brand) VALUES ($1) ON CONFLICT (brand) DO NOTHING",
+      [item.brand],
+    );
+  }
   await pool.query(
-    "INSERT INTO items(title, description, price, quantity, brandid) VALUES($1, $2, $3, $4, (SELECT id FROM brand WHERE brand = $5))",
-    [item.name, item.description, item.price, item.quantity, item.brand],
+    "INSERT INTO items(title, description, price, quantity, brandid) VALUES($1, $2, $3, $4, (SELECT id FROM brand WHERE LOWER(brand) = $5))",
+    [
+      item.name,
+      item.description,
+      item.price,
+      item.quantity,
+      item.brand.toLowerCase(),
+    ],
   );
 }
 
@@ -44,4 +56,15 @@ async function postEditItem(id, item) {
   );
 }
 
-module.exports = { addItem, getItems, getBrands, getEditItem, postEditItem };
+async function postDeleteItem(id) {
+  await pool.query("DELETE FROM items WHERE id = $1", [id]);
+}
+
+module.exports = {
+  addItem,
+  getItems,
+  getBrands,
+  getEditItem,
+  postEditItem,
+  postDeleteItem,
+};

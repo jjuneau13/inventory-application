@@ -18,6 +18,9 @@ async function newItemGet(req, res) {
 
 async function newItemPost(req, res) {
   const item = req.body;
+  if (item.brand == "other") {
+    item.brand = item.newBrand;
+  }
   await db.addItem(item);
   res.redirect("/");
 }
@@ -36,10 +39,20 @@ async function editItemPost(req, res) {
   res.redirect("/");
 }
 
+async function deleteItem(req, res) {
+  const { id } = req.params;
+  await db.postDeleteItem(id);
+  res.redirect("/");
+}
+
+async function editBrandsPost(req, res) {}
+
 module.exports = {
   allItemsGet,
   newItemGet,
   newItemPost,
   editItemGet,
   editItemPost,
+  deleteItem,
+  editBrandsPost,
 };

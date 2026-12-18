@@ -70,6 +70,11 @@
       </script>
       <button type="submit"><%=edit? 'Edit': 'Add'%></button>
     </form>
+    <% if (edit) { %>
+    <form action="/delete/<%=item.id%>" method="post">
+      <button type="submit">Delete</button>
+    </form>
+    <% }%>
     <a href="/">Back to Home</a>
   </body>
 </html>
