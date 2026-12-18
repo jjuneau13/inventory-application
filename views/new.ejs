@@ -3,12 +3,22 @@
     <title>Add bowling ball</title>
   </head>
   <body>
-    <h1>Add Bowling Ball to Inventory</h1>
-    <form action="/<%edit?`edit/:${item.id}`: 'new'%>" method="POST">
+    <h1><%=edit?'Edit Ball': 'Add Bowling Ball to Inventory'%></h1>
+    <form action="/<%=edit?`edit/${item.id}`: 'new'%>" method="POST">
       <label for="name">Name: </label>
-      <input type="text" id="name" name="name" />
+      <input
+        type="text"
+        id="name"
+        name="name"
+        value="<%=edit? item.title: ''%>"
+      />
       <label for="description">Description: </label>
-      <input type="text" id="description" name="description" />
+      <input
+        type="text"
+        id="description"
+        name="description"
+        value="<%=edit? item.description: ''%>"
+      />
       <label for="price">Price: $</label>
       <input
         type="number"
@@ -17,14 +27,26 @@
         min="0"
         max="10000"
         step=".01"
+        value="<%=edit?item.price: ''%>"
       />
       <label for="quantity">Quantity: </label>
-      <input type="number" id="quantity" name="quantity" min="0" />
+      <input
+        type="number"
+        id="quantity"
+        name="quantity"
+        min="0"
+        value="<%=edit?item.quantity:''%>"
+      />
       <label for="brand">Brand: </label>
       <select name="brand" id="brand" required>
-        <option value="" disabled selected>Select a Brand</option>
+        <option value="hello" disabled hidden selected>Select a Brand</option>
         <% brands.map((brand) => {%>
-        <option value="<%=brand.brand%>"><%=brand.brand%></option>
+        <option
+          value="<%=brand.brand%>"
+          <%=edit && brand.brand == item.brand? 'selected': ''%>
+        >
+          <%=brand.brand%>
+        </option>
         <%})%>
         <option value="other">Add Brand</option>
       </select>
@@ -38,7 +60,6 @@
       <script>
         const select = document.getElementById("brand");
         const input = document.getElementById("other");
-
         select.addEventListener("change", () => {
           if (select.value == "other") {
             input.disabled = false;
@@ -47,7 +68,7 @@
           }
         });
       </script>
-      <button type="submit">Add</button>
+      <button type="submit"><%=edit? 'Edit': 'Add'%></button>
     </form>
     <a href="/">Back to Home</a>
   </body>

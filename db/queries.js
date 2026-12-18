@@ -37,4 +37,11 @@ async function getEditItem(id) {
   return item.rows;
 }
 
-module.exports = { addItem, getItems, getBrands, getEditItem };
+async function postEditItem(id, item) {
+  await pool.query(
+    "UPDATE items SET title = $1, description = $2, price = $3, quantity = $4, brandid = (SELECT id FROM brand WHERE brand = $5) WHERE items.id = $6",
+    [item.name, item.description, item.price, item.quantity, item.brand, id],
+  );
+}
+
+module.exports = { addItem, getItems, getBrands, getEditItem, postEditItem };
