@@ -30,7 +30,13 @@
             Delete
           </button>
         </form>
+
         <%})%>
+        <form action="/addBrand" method="post">
+          <label for="newBrand">Add Brand: </label>
+          <input type="text" name="newBrand" id="newBrand" />
+          <button type="submit">Add</button>
+        </form>
       </div>
     </span>
     <%items.map((item) => { %>

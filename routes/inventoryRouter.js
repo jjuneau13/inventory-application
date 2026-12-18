@@ -10,5 +10,6 @@ itemRouter.post("/delete-brand/:id", itemController.deleteBrandPost);
 itemRouter.post("/edit/:id", itemController.editItemPost);
 itemRouter.post("/new", itemController.newItemPost);
 itemRouter.post("/delete/:id", itemController.deleteItem);
+itemRouter.post("/addBrand", itemController.addBrandPost);
 
 module.exports = itemRouter;

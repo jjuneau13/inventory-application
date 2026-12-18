@@ -60,6 +60,12 @@ async function deleteBrandPost(req, res) {
   res.redirect("/");
 }
 
+async function addBrandPost(req, res) {
+  const { newBrand } = req.body;
+  await db.addBrand(newBrand);
+  res.redirect("/");
+}
+
 module.exports = {
   allItemsGet,
   newItemGet,
@@ -69,4 +75,5 @@ module.exports = {
   deleteItem,
   editBrandsPost,
   deleteBrandPost,
+  addBrandPost,
 };
