@@ -1,21 +1,21 @@
 const pool = require("./pool");
 
 async function addItem(item) {
-  console.log("yes");
   await addBrand(item.brand);
   await pool.query(
     "INSERT INTO items(title, description, price, quantity, brandid) VALUES($1, $2, $3, $4, (SELECT id FROM brand WHERE LOWER(brand) = $5))",
     [
-      item.name,
+      item.title,
       item.description,
       item.price,
       item.quantity,
-      item.brand.toLowerCase(),
+      item.brand && item.brand.toLowerCase(),
     ],
   );
 }
 
 async function addBrand(brand) {
+  if (!brand) return;
   const current = await pool.query(
     "SELECT brand FROM brand WHERE LOWER(brand.brand) = $1",
     [brand.toLowerCase()],
@@ -26,7 +26,6 @@ async function addBrand(brand) {
       [brand],
     );
   }
-  console.log(current);
 }
 
 async function getBrands() {
@@ -60,11 +59,11 @@ async function postEditItem(id, item) {
   await pool.query(
     "UPDATE items SET title = $1, description = $2, price = $3, quantity = $4, brandid = (SELECT id FROM brand WHERE LOWER(brand) = $5) WHERE items.id = $6",
     [
-      item.name,
+      item.title,
       item.description,
       item.price,
       item.quantity,
-      item.brand.toLowerCase(),
+      item.brand && item.brand.toLowerCase(),
       id,
     ],
   );

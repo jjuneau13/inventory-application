@@ -1,4 +1,4 @@
-<div>
+<div class="listing">
   <h2><%=title%></h2>
   <p><%=description%></p>
   <p>Price: $<%=price%></p>
@@ -7,8 +7,7 @@
     <%=quantity%>
   </p>
   <p>
-    Brand:
-    <%=brand%>
+    <%=brand?`Brand: ${brand}`: ''%>
   </p>
   <a href="/edit/<%=id%>">Edit Listing</a>
   <form action="/delete/<%=id%>" method="post">

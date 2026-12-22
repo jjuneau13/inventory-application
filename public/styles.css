@@ -1,0 +1,92 @@
+a,
+button {
+  color: white;
+  text-decoration: none;
+  background-color: rgb(48, 23, 107);
+  padding: 5px 10px;
+  border: none;
+  margin: 2px;
+}
+
+a:hover,
+button:hover {
+  background-color: rgb(68, 34, 141);
+}
+
+body {
+  margin: 0px;
+  background-color: rgb(15, 11, 59);
+  color: white;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 1fr 1fr max-content;
+  grid-template-rows: max-content 1fr;
+  gap: 10px;
+}
+
+.sort {
+  grid-column: 1/3;
+  display: flex;
+  flex-direction: row;
+  width: 40vw;
+  justify-content: space-around;
+}
+
+.sort > div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.items {
+  grid-column: 1/3;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.editBrands {
+  grid-column: 3/4;
+  grid-row: 1/3;
+}
+
+.listing {
+  background-color: rgb(8, 55, 111);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.509);
+}
+
+.addBall {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+input,
+select {
+  border: none;
+  font-size: 1.2rem;
+}
+
+input:disabled {
+  display: none;
+}
+
+input {
+  width: max-content;
+}
+
+p {
+  margin: 5px;
+}
