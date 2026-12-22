@@ -1,7 +1,7 @@
 const { Client } = require("pg");
 
 const SQL =
-  "CREATE TABLE IF NOT EXISTS items (id INTEGER GENERATED ALWAYS AS IDENTITY, title VARCHAR(30), description VARCHAR(255), price NUMERIC(6,2), quantity INTEGER, brandid INTEGER); CREATE TABLE IF NOT EXISTS brand (id INTEGER GENERATED ALWAYS AS IDENTITY, brand VARCHAR(30)";
+  "CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY, title VARCHAR(30), description VARCHAR(255), price NUMERIC(6,2), quantity INTEGER, brandid INTEGER); CREATE TABLE IF NOT EXISTS brand (id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY, brand VARCHAR(30));";
 
 async function main() {
   const client = new Client(
